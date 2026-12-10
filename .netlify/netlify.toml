@@ -1,0 +1,26 @@
+plugins = []
+headers = []
+redirects = []
+
+[functions]
+
+[functions."*"]
+
+[build]
+publish = "/Users/evgenijmusatov/Desktop/проекты/сайт про кошек"
+publishOrigin = "default"
+base = "/Users/evgenijmusatov/Desktop/проекты/сайт про кошек"
+
+[build.environment]
+
+[build.processing]
+
+[build.processing.css]
+
+[build.processing.html]
+
+[build.processing.images]
+
+[build.processing.js]
+
+[build.services]

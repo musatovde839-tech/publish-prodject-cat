@@ -1,0 +1,369 @@
+
+:root {
+    color-scheme: light;
+
+    --color-text: #e1c6c6;
+    --color-muted: #000000;
+    --color-background: #160438;
+    --color-surface: #330d85;
+    --color-primary: #b86f3c;
+    --color-primary-dark: #d2cdca;
+    --color-border: #ffffff;
+
+    --content-width: 1120px;
+    --radius: 12px;
+
+    font-family: system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+    font-synthesis: none;
+    text-rendering: optimizeLegibility;
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+}
+
+/* Общие настройки */
+
+*,
+*::before,
+*::after {
+    box-sizing: border-box;
+}
+
+html {
+    scroll-behavior: smooth;
+}
+
+body {
+    min-width: 320px;
+    min-height: 100vh;
+    margin: 0 auto;
+    padding: 2rem 1rem;
+    max-width: var(--content-width);
+
+    background: var(--color-background);
+    color: var(--color-text);
+
+    font-size: 16px;
+    line-height: 1.6;
+}
+
+/* Заголовки */
+
+h1 {
+    margin-top: 0;
+    margin-bottom: 1rem;
+    padding-bottom: 0.5rem;
+
+    font-size: clamp(2rem, 4vw, 3rem);
+    line-height: 1.2;
+
+    color: var(--color-primary-dark);
+    border-bottom: 2px solid var(--color-primary);
+}
+
+h2 {
+    margin-top: 0;
+    padding-bottom: 0.5rem;
+
+    font-size: clamp(1.6rem, 3vw, 2.4rem);
+    line-height: 1.2;
+
+    color: var(--color-primary-dark);
+    border-bottom: 2px solid var(--color-primary);
+}
+
+h3 {
+    margin-top: 2rem;
+
+    font-size: clamp(1.3rem, 2vw, 1.8rem);
+    line-height: 1.2;
+
+    color: var(--color-primary);
+}
+
+/* Текст */
+
+p {
+    margin-top: 0;
+    margin-bottom: 1.5rem;
+    max-width: 65ch;
+}
+
+/* Ссылки */
+
+a {
+    color: var(--color-primary-dark);
+    text-decoration-thickness: 1px;
+    text-underline-offset: 3px;
+}
+
+a:hover {
+    color: var(--color-primary);
+}
+
+:focus-visible {
+    outline: 3px solid var(--color-primary);
+    outline-offset: 3px;
+}
+
+/* Карточки пород */
+
+.cat-grid {
+    list-style: none;
+    margin: 0;
+    padding: 0;
+
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+    gap: 1.5rem;
+}
+
+.cat-grid li {
+    display: flex;
+}
+
+.cat-grid li > a {
+    display: flex;
+    flex: 1;
+    flex-direction: column;
+    gap: 0.75rem;
+
+    padding: 1rem;
+
+    background: var(--color-surface);
+    border: 1px solid var(--color-border);
+    border-radius: var(--radius);
+
+    font-size: 1.15rem;
+    font-weight: 600;
+    text-decoration: none;
+
+    transition: transform 0.2s ease, box-shadow 0.2s ease;
+}
+
+.cat-grid li > a:hover {
+    transform: translateY(-4px);
+    box-shadow: 0 8px 20px rgba(0, 0, 0, 0.3);
+    text-decoration: underline;
+}
+
+/* Изображения */
+
+img {
+    display: block;
+    width: 100%;
+    max-width: 100%;
+    height: auto;
+
+    aspect-ratio: 4 / 3;
+    object-fit: cover;
+
+    border-radius: 8px;
+    border: 1px solid var(--color-border);
+}
+
+.breed-photo {
+    width: auto;
+    aspect-ratio: auto;
+    object-fit: contain;
+}
+
+/* Цветные элементы */
+
+#red {
+    display: block;
+    color: red;
+    padding: 30px 40px;
+    font-size: 30px;
+}
+
+#green {
+    color: green;
+    padding: 10px 20px;
+    font-size: 18px;
+    cursor: pointer;
+}
+
+#green2 {
+    color: rgb(2, 208, 2);
+    padding: 10px 20px;
+    font-size: 18px;
+    cursor: pointer;
+}
+
+#a {
+    color: aqua;
+    padding: 10px 20px;
+    font-size: 18px;
+    cursor: pointer;
+}
+
+#black {
+    color: #000000;
+    padding: 10px 20px;
+    font-size: 18px;
+    cursor: pointer;
+}
+
+/* Форма пожеланий */
+
+.wish-form {
+    display: grid;
+    gap: 0.75rem;
+
+    max-width: 65ch;
+    margin-bottom: 1.5rem;
+}
+
+.wish-form textarea {
+    min-height: 8rem;
+    padding: 0.75rem;
+
+    border: 1px solid var(--color-border);
+    border-radius: var(--radius);
+
+    background: var(--color-surface);
+    color: var(--color-text);
+
+    font: inherit;
+    resize: vertical;
+}
+
+.wish-form button {
+    justify-self: start;
+    padding: 0.65rem 1rem;
+
+    border: 1px solid var(--color-border);
+    border-radius: var(--radius);
+
+    background: var(--color-primary);
+    color: var(--color-background);
+
+    font: inherit;
+    font-weight: 600;
+    cursor: pointer;
+}
+
+.wish-form button:hover {
+    background: var(--color-primary-dark);
+}
+
+/* Приветствие разработчика */
+
+.dev-greeting {
+    margin: 30px 0;
+    padding-left: 40px;
+}
+
+.dev-greeting h3 {
+    margin: 0 0 8px 0;
+}
+
+/* Поиск пород */
+
+.search-container {
+    display: flex;
+    gap: 10px;
+
+    max-width: 450px;
+    margin: 20px auto;
+}
+
+#catSearch {
+    width: 100%;
+    padding: 14px;
+
+    background-color: #c4b5fd;
+    color: #1e1b4b;
+
+    border: 2px solid #8b5cf6;
+    border-radius: 10px;
+
+    font-size: 16px;
+    outline: none;
+}
+
+#catSearch::placeholder {
+    color: #5b4b85;
+}
+
+#catSearch:focus {
+    border-color: #a78bfa;
+    box-shadow: 0 0 8px #8b5cf6;
+}
+
+#searchButton {
+    background-color: #8b5cf6;
+    color: white;
+
+    border: none;
+    padding: 12px 22px;
+    border-radius: 8px;
+
+    cursor: pointer;
+    font-size: 16px;
+
+    transition: 0.3s;
+}
+
+#searchButton:hover {
+    background-color: #a78bfa;
+    transform: scale(1.05);
+}
+
+#catList li {
+    transition: 0.2s;
+}
+
+/* Индивидуальные страницы пород */
+
+.maine-coon {
+    background-color: #201509;
+}
+
+.maine-coon h1 {
+    color: orange;
+}
+
+.siamese {
+    background-color: #101c30;
+}
+
+.siamese h1 {
+    color: lightblue;
+}
+
+.persian {
+    background-color: #25152e;
+}
+
+.persian h1 {
+    color: #e6b7ff;
+}
+
+/* Адаптация под телефоны */
+
+@media (max-width: 600px) {
+    body {
+        padding: 1.5rem 1rem;
+    }
+
+    .cat-grid {
+        grid-template-columns: 1fr;
+    }
+
+    .search-container {
+        flex-direction: column;
+    }
+}
+
+/* Уменьшение анимации по настройкам пользователя */
+
+@media (prefers-reduced-motion: reduce) {
+    html {
+        scroll-behavior: auto;
+    }
+
+    .cat-grid li > a {
+        transition: none;
+    }
+}
